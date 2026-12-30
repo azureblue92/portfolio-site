@@ -1,0 +1,10 @@
+// Tells Cloudflare what to publish: this folder, as plain static files.
+// Files listed in .assetsignore stay off the live site.
+{
+  "name": "portfolio",
+  "compatibility_date": "2026-12-17",
+  "assets": {
+    "directory": "./",
+    "not_found_handling": "404-page"
+  }
+}
