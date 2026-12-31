@@ -201,11 +201,12 @@ p { text-wrap: pretty; max-width: 62ch; }
 
 /* ---- Drawn-to-scale count ---- */
 .count { background: var(--white); border: 1px solid var(--line); border-radius: 6px; padding: clamp(1.25rem, 3vw, 2.25rem); }
-.count dl { display: grid; gap: 1.6rem; }
-.count dt { font-size: 1.05rem; }
-.count dt strong { font-stretch: 72%; font-weight: 800; font-size: 2.4rem; line-height: 1; margin-right: .25rem; }
-.count dt span { display: block; }
-.count dd { margin-top: .6rem; }
+.org + .org { margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+.org-name { font-weight: 600; font-size: 1rem; }
+.org-reach { margin: .35rem 0 .7rem; font-size: 1.05rem; }
+.count strong { font-stretch: 72%; font-weight: 800; font-size: 2.4rem; line-height: 1; margin-right: .15rem; }
+.org-facts { display: flex; flex-wrap: wrap; gap: .5rem 2rem; margin: .9rem 0 0; padding: 0; list-style: none; }
+.org-facts strong { font-size: 1.7rem; }
 .count svg { width: 100%; }
 
 /* ---- Board illustration ---- */
@@ -353,6 +354,7 @@ p { text-wrap: pretty; max-width: 62ch; }
   .viewer button { padding: .3rem .75rem; }
 }
 @media (forced-colors: active) {
+  .count path { fill: CanvasText; }
   .flow-pick button[aria-pressed="true"] { forced-color-adjust: none; background: Highlight; color: HighlightText; border-color: Highlight; }
   .wire, .merge, .branch::before, .branch::after { forced-color-adjust: none; background: CanvasText !important; }
   .branch .way { forced-color-adjust: none; background: Canvas; color: CanvasText; border: 1px solid CanvasText; }
