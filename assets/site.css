@@ -36,13 +36,14 @@
   --page: 82rem;
   --gap: clamp(1.5rem, 3vw, 3rem);
   --section: clamp(4rem, 9vw, 8rem);
+  --head: 4.75rem;
   color-scheme: light;
 }
 
 @view-transition { navigation: auto; }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; scroll-padding-top: var(--head); -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
   background: var(--paper);
@@ -57,6 +58,7 @@ ul, ol { list-style: none; }
 html:has(dialog[open]) { background: var(--ink); overflow: hidden; scrollbar-gutter: stable; }
 a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 2px; text-decoration-color: var(--green); }
 a:hover { text-decoration-color: currentColor; }
+a, button, input, select, textarea { scroll-margin-top: 3rem; } /* clear of the pinned header */
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 .dark :focus-visible { outline-color: var(--green); }
 ::selection { background: var(--green); color: var(--ink); }
@@ -93,7 +95,12 @@ p { text-wrap: pretty; max-width: 62ch; }
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* ---- Header ---- */
-.site-head .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .25rem 2rem; padding-block: 1.1rem; }
+.site-head { position: sticky; top: 0; z-index: 5; border-bottom: 1px solid transparent; transition: border-color .15s; }
+.site-head.scrolled { border-color: var(--ink); }
+.site-head .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem 2rem; min-height: calc(var(--head) - 1px); }
+/* The menu is a popover on phones and a plain row of links everywhere else */
+.site-head nav { display: block; position: static; width: auto; height: auto; margin: 0; padding: 0; border: 0; overflow: visible; background: none; color: inherit; }
+.menu-btn { display: none; }
 .brand { font-stretch: 68%; font-weight: 800; font-size: 1.6rem; line-height: 1.2; text-decoration: none; }
 .site-head ul { display: flex; flex-wrap: wrap; gap: 0 clamp(1rem, 2.4vw, 2rem); }
 .site-head li a { display: inline-block; padding: .6rem 0; font-weight: 550; text-decoration-color: transparent; }
@@ -312,7 +319,7 @@ p { text-wrap: pretty; max-width: 62ch; }
 .viewer p { margin-inline: auto; text-align: center; }
 
 @media (min-width: 56.01rem) {
-  .step > div:first-child { position: sticky; top: 2.5rem; }
+  .step > div:first-child { position: sticky; top: calc(var(--head) + 2.5rem); }
 }
 
 /* ---- Smaller screens ---- */
@@ -333,9 +340,29 @@ p { text-wrap: pretty; max-width: 62ch; }
   .hero-copy { padding-bottom: 0; }
   .hero-photo { width: min(100%, 24rem); margin: 1rem auto 0; }
 }
+@media (max-width: 40rem) {
+  :root { --head: 4rem; }
+  .brand { white-space: nowrap; }
+  .site-head .wrap { column-gap: .75rem; }
+  /* Older browsers have no popover: show the links, and let the header scroll away */
+  @supports not selector(:popover-open) {
+    :root { --head: 0rem; }
+    .site-head { position: static; }
+    .site-head .wrap { flex-wrap: wrap; min-height: 4rem; }
+  }
+  @supports selector(:popover-open) {
+    .menu-btn { display: inline-flex; align-items: center; gap: .6rem; min-height: 2.75rem; padding: .4rem 1rem; border: 2px solid var(--ink); border-radius: 4px; background: transparent; color: inherit; font: inherit; font-weight: 650; cursor: pointer; }
+    .menu-btn::before { content: ""; width: 1.1rem; height: .55rem; border-block: 2px solid currentColor; }
+    .site-head:has(:popover-open) .menu-btn { background: var(--ink); color: var(--paper); }
+    .site-head nav:not(:popover-open) { display: none; }
+    .site-head nav:popover-open { position: fixed; inset: var(--head) 0 auto; width: 100%; max-height: calc(100dvh - var(--head)); overflow: auto; overscroll-behavior: contain; background: var(--green); padding: .5rem var(--gutter) 1rem; border-bottom: 2px solid var(--ink); }
+    .site-head nav::backdrop { inset: var(--head, 4rem) 0 0; background: rgb(29 26 22 / .6); }
+    .site-head ul { display: block; }
+    .site-head li + li { border-top: 1px solid var(--ink); }
+    .site-head li a { display: block; padding: .9rem 0; font-stretch: 68%; font-weight: 800; font-size: 2.1rem; line-height: 1.15; text-decoration-thickness: 4px; }
+  }
+}
 @media (max-width: 36rem) {
-  .site-head nav { width: 100%; }
-  .site-head ul { flex-wrap: nowrap; gap: 0 .5rem; justify-content: space-between; }
   .samples > :is(.c4, .c6) { grid-column: 1 / -1; }
   .contact form, .skills { grid-template-columns: minmax(0, 1fr); }
   .reach { grid-template-columns: minmax(0, 1fr); }
@@ -348,7 +375,13 @@ p { text-wrap: pretty; max-width: 62ch; }
   .flow-pick { gap: .5rem; }
   .flow-pick button { font-size: .92rem; padding-inline: .5rem; }
 }
+@media (max-width: 23rem) {
+  .menu-btn { padding-inline: .6rem; gap: .4rem; }
+}
 @media (max-height: 30rem) {
+  :root { --head: 3.25rem; }
+  .menu-btn { min-height: 2.25rem; padding-block: .2rem; }
+  .site-head nav:popover-open li a { padding-block: .35rem; font-size: 1.5rem; }
   .viewer { padding: .5rem; }
   .viewer[open] { gap: .4rem; }
   .viewer button { padding: .3rem .75rem; }
