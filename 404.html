@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found | Matt Marinsek</title>
+  <meta name="description" content="This page doesn’t exist.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#3fc98c">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script src="/assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-head green">
+    <div class="wrap">
+      <a class="brand" href="/">Matt Marinsek</a>
+      <nav aria-label="Main"><ul>
+        <li><a href="/portfolio">Work</a></li>
+        <li><a href="/resume">Resume</a></li>
+        <li><a href="/references">References</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul></nav>
+    </div>
+  </header>
+
+  <main id="main">
+<section class="green">
+  <div class="wrap page-head">
+    <h1 class="h1-mid">That page isn’t here</h1>
+    <p class="lede">The link may be old or mistyped. These all work:</p>
+    <div class="actions"><a class="btn" href="/">Home</a><a class="btn line" href="/portfolio">Work</a><a class="btn line" href="/resume">Resume</a></div>
+  </div>
+</section>
+  </main>
+
+  <section class="contact dark section" id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <div>
+        <h2 id="contact-title">Looking for something?</h2>
+        <p class="lede" style="margin-top:1.25rem">Tell me about the role or the project. Your message opens in your own email app, ready to send.</p>
+        <p class="mail">Prefer to write it yourself?<br><a href="mailto:portfolio@azure.mozmail.com">portfolio@azure.mozmail.com</a><br><button class="copy" type="button" data-copy hidden>Copy the address</button> <span role="status" data-copy-status></span></p>
+        <p class="mail"><a href="https://www.linkedin.com/in/matthew-marinsek/">Matt on LinkedIn</a></p>
+      </div>
+      <form action="mailto:portfolio@azure.mozmail.com" method="post" enctype="text/plain">
+        <div class="full">
+          <label for="topic">What’s it about?</label>
+          <select id="topic" name="topic">
+            <option>Full-time role</option>
+            <option>Contract project</option>
+            <option>Copy of your resume</option>
+            <option>Reference contact details</option>
+            <option>More work examples</option>
+            <option selected>Something else</option>
+          </select>
+        </div>
+        <div>
+          <label for="name">Your name</label>
+          <input id="name" name="name" autocomplete="name" maxlength="200" required data-missing="Add your name so Matt knows who’s writing." aria-describedby="name-error">
+          <p class="field-error" id="name-error"></p>
+        </div>
+        <div>
+          <label for="email">Your email</label>
+          <input id="email" name="email" type="email" autocomplete="email" maxlength="200" required data-missing="Add your email so Matt can reply." aria-describedby="email-error">
+          <p class="field-error" id="email-error"></p>
+        </div>
+        <div>
+          <label for="company">Company (optional)</label>
+          <input id="company" name="company" autocomplete="organization" maxlength="200">
+        </div>
+        <div>
+          <label for="phone">Phone (optional)</label>
+          <input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="50">
+        </div>
+        <div class="full">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" maxlength="1000" required data-missing="Add a short message." aria-describedby="message-error"></textarea>
+          <p class="field-error" id="message-error"></p>
+        </div>
+        <div class="full">
+          <button class="btn" type="submit">Open in my email app</button>
+          <p role="status" style="margin-top:1rem"></p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <footer class="foot dark">
+    <div class="wrap">
+      <p>© 2026 Matt Marinsek</p>
+      <p><a href="#main">Back to top</a></p>
+    </div>
+  </footer>
+</body>
+</html>
