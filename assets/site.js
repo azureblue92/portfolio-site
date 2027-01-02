@@ -1,9 +1,27 @@
-// marinsek.me: contact form, image viewer and the workflow illustration.
+// marinsek.me: header menu, contact form, image viewer and the workflow illustration.
 (function () {
   "use strict";
   var TO_ADDRESS = "portfolio@azure.mozmail.com";
 
   document.documentElement.classList.add("js");
+
+  // ---- Header: a line under it once the page moves, and the phone menu ----
+  var head = document.querySelector(".site-head");
+  var menu = document.getElementById("menu");
+  var onScroll = function () { head.classList.toggle("scrolled", window.scrollY > 8); };
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+  if (menu.hidePopover) {
+    var closeMenu = function () { menu.hidePopover(); };
+    menu.addEventListener("click", function (event) {
+      if (event.target.closest("a")) { closeMenu(); }
+    });
+    menu.addEventListener("focusout", function (event) { // tabbed past the last link
+      var next = event.relatedTarget;
+      if (next && !menu.contains(next) && !next.closest(".menu-btn")) { closeMenu(); }
+    });
+    window.matchMedia("(max-width: 40rem)").addEventListener("change", closeMenu);
+  }
 
   // ---- Workflow illustration: follow one contact down either branch ----
   document.querySelectorAll(".flow").forEach(function (flow) {
